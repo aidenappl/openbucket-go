@@ -155,6 +155,7 @@ one-off requests.
 - Atlas and Trailblaze serve public assets from it via the CDNs below.
 
 ## Operations
+- **PR checks:** `.github/workflows/pr.yml` runs gofmt, `go build`, `go vet` and `go test` on every PR to `main` (APL-653). Dummy `DATABASE` / `PRESIGN_SECRET_KEY` / `OB_ADMIN_TOKEN` env, since env/ reads them at init.
 
 - One image, `registry.appleby.cloud/openbucket:latest`, built by
   `.github/workflows/push-to-registry.yml` on push to `main`. Its `deploy` job then fires the Lattice
